@@ -77,7 +77,7 @@ A template is one theme plus one layout.
 
 ## Build order
 
-1. `themes/silver-dark.json` and `layouts/everyday.json`, plus placing the widgets on paper and writing down the placement rule **(I am here)**
+1. `web/themes/silver-dark.json` and `web/layouts/everyday.json`, plus placing the widgets on paper and writing down the placement rule **(I am here)**
 2. A server that shows the computer's clock in the computer's own browser
 3. The same clock on the Pixel over USB
 4. The grid, widget sizes and snapping pages

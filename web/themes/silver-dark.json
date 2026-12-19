@@ -1,0 +1,17 @@
+{
+  "name": "Silver dark",
+  "font": "Inter",
+  "radius": "16px",
+  "radius-inner": "10px",
+  "gap": "12px",
+  "colors": {
+    "bg-from": "#1C1E21",
+    "bg-to": "#41454A",
+    "panel": "#000000",
+    "panel-soft": "#16181B",
+    "text": "#F2F4F5",
+    "text-muted": "#9BA0A6",
+    "accent": "#E8604F",
+    "border": "rgba(255, 255, 255, 0.08)"
+  }
+}

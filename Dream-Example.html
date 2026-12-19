@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Dream conversations</title>
+<style>
+*{box-sizing:border-box}body{margin:32px auto;padding:0 16px;max-width:860px;background:#f6f5f1;color:#22263c;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+header,article{border-radius:18px;padding:24px 30px}header{background:#232945;color:#fcfbff}
+small{letter-spacing:2px;color:#cbcaf9;font-weight:700;font-size:11px}h1{font:normal clamp(32px,6vw,50px) Georgia;margin:12px 0}
+header p{color:#d3d9ff;margin-bottom:0}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:22px 0}
+button{font:inherit;font-size:14px;border:1px solid #cbcbda;border-radius:9px;padding:9px 14px;background:white;color:#30345c}
+button:first-child{background:#5046ac;color:white}button:disabled{opacity:.5}button,summary,label,input{cursor:pointer}
+article{margin:16px 0;background:white;border:1px solid #dfdfe7}label{float:right;font-size:14px}
+h2{font-size:17px;margin:0 0 16px}input{accent-color:#5744ad}mark{background:#ffdf88;border-radius:3px}
+.row{padding:13px 0;border-top:1px solid #ececf0;clear:both}.row b,aside,#count{font-size:13px;color:#525778}
+aside{margin-top:6px;color:#6445a0}.row p{white-space:pre-wrap;margin:5px 0 0}.warn{background:#fff0cc;padding:12px}
+@media(max-width:540px){article,header{padding:18px}label{float:none;display:block;margin-bottom:6px}}
+</style><body>
+<header><small>MESSENGER &nbsp; / &nbsp; FICTIONAL EXAMPLE</small><h1>Dream conversations</h1>
+<b>Sam &amp; Taylor · Sample chat</b><p>Excerpts 2  ·  Text matches 2  ·  Voice matches 1  ·  Clips transcribed 1/1</p></header>
+<p>10 text or audio messages searched. Local times include the UTC offset. Check machine transcripts against the recordings. A keyword can also be a name or a figure of speech.</p>
+<details><summary>Search terms</summary><p>nightmare, दुःस्वप्न, दुस्वप्न, saapana, saapna, sapana, sapani, sapnaa, sapuna, स्वप्न, dream, sapan, sapna, sapne, sapni, sapno, ख्वाब, सपना, सप्न, सपन</p></details>
+<nav><button id="save">Save selected as text</button><button id="all">Select all</button><button id="none">Clear selection</button><span id="count"></span></nav>
+<article><label><input type="checkbox" checked> Include</label><section><h2>Excerpt 01  ·  2025-09-17  ·  3 messages</h2>
+<div class="row"><b>★ 2025-09-17 06:00:00 -0400  ·  Taylor</b>
+<p>Maile hijo <mark>sapana</mark> dekhe</p>
+</div>
+<div class="row"><b>2025-09-17 06:01:00 -0400  ·  Sam</b>
+<p>K thiyo?</p>
+</div>
+<div class="row"><b>★ 2025-09-17 06:02:00 -0400  ·  Taylor</b>
+<p><mark>सपना</mark>मा हामी स्कुल फर्केका थियौँ।</p>
+</div>
+</section></article>
+<article><label><input type="checkbox" checked> Include</label><section><h2>Excerpt 02  ·  2025-09-18  ·  5 messages</h2>
+<div class="row"><b>2025-09-18 05:59:00 -0400  ·  Taylor</b>
+<p>Guess what happened last night</p>
+</div>
+<div class="row"><b>★ 2025-09-18 06:00:00 -0400  ·  Taylor</b>
+<aside>Voice · transcribed · en · messages/inbox/taylor/audio/clip.m4a · Check near 0.0s</aside><p>Last night I had a very strange <mark>dream</mark> about you, we were climbing a mountain.</p>
+</div>
+<div class="row"><b>2025-09-18 06:01:00 -0400  ·  Sam</b>
+<p>Which mountain?</p>
+</div>
+<div class="row"><b>2025-09-18 06:02:00 -0400  ·  Taylor</b>
+<p>I wish I knew!</p>
+</div>
+<div class="row"><b>2025-09-18 06:03:00 -0400  ·  Taylor</b>
+<p>All I remember is the snow.</p>
+</div>
+</section></article><script>
+const get = id => document.getElementById(id);
+const boxes = Array.from(document.querySelectorAll('article input'));
+if(boxes.length){
+ const selected = () => boxes.filter(b=>b.checked);
+ function refresh(){
+   get('count').textContent = selected().length + ' selected';
+   get('save').disabled = !selected().length;
+ }
+ boxes.forEach(b=>b.onchange=refresh);
+ for(const id of ['all','none']) get(id).onclick=()=>{boxes.forEach(b=>b.checked=id==='all');refresh()};
+ get('save').onclick=()=>{
+   const content=selected().map(b=>b.closest('article').querySelector('section').innerText);
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob(['★ = keyword match. Verify automatic voice transcripts.\n\n',content.join('\n\n')],{type:'text/plain;charset=utf-8'}));
+   a.download='selected-dreams.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ };
+ refresh();
+}
+</script></body></html>

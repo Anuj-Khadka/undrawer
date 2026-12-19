@@ -1,0 +1,36 @@
+★ = keyword match. Verify automatic voice transcripts.
+
+Excerpt 01 · 2025-09-17 · 3 messages
+★ 2025-09-17 06:00:00 -0400 · Taylor
+
+Maile hijo sapana dekhe
+
+2025-09-17 06:01:00 -0400 · Sam
+
+K thiyo?
+
+★ 2025-09-17 06:02:00 -0400 · Taylor
+
+सपनामा हामी स्कुल फर्केका थियौँ।
+
+Excerpt 02 · 2025-09-18 · 5 messages
+2025-09-18 05:59:00 -0400 · Taylor
+
+Guess what happened last night
+
+★ 2025-09-18 06:00:00 -0400 · Taylor
+Voice · transcribed · en · messages/inbox/taylor/audio/clip.m4a · Check near 0.0s
+
+Last night I had a very strange dream about you, we were climbing a mountain.
+
+2025-09-18 06:01:00 -0400 · Sam
+
+Which mountain?
+
+2025-09-18 06:02:00 -0400 · Taylor
+
+I wish I knew!
+
+2025-09-18 06:03:00 -0400 · Taylor
+
+All I remember is the snow.

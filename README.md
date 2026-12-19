@@ -58,9 +58,9 @@ web/               the phone screen (plain HTML/CSS/JS, served statically)
     widgets/
       index.js         registry: layout "type" string -> widget module
       clock.js         first widget
+  themes/            how it looks   (one JSON per theme)
+  layouts/           which widgets, order, size   (one JSON per layout)
   assets/fonts/      Inter + Poppins (stored locally, never from the web)
-themes/            how it looks   (one JSON per theme)
-layouts/           which widgets, order, size   (one JSON per layout)
 design/            screenshots and sketches
 ```
 

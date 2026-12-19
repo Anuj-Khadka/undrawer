@@ -1,0 +1,56 @@
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font), system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Full-screen stage for the mounted widget */
+#app {
+  position: relative;
+  min-height: 100svh;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Clock widget — full-screen (expanded) layout */
+.clock__date,
+.clock__meridiem {
+  position: absolute;
+  top: clamp(16px, 4vh, 44px);
+  font-size: clamp(0.95rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.clock__date {
+  left: clamp(20px, 4vw, 56px);
+}
+
+.clock__meridiem {
+  right: clamp(20px, 4vw, 56px);
+}
+
+.clock__time {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font-size: clamp(4rem, min(30vw, 66svh), 24rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}

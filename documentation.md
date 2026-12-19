@@ -26,7 +26,7 @@ A quick reference so we don't re-argue settled choices.
 |---|---|---|
 | Frontend | Plain HTML / CSS / JS, no framework | Learning goal; rule 1 (no CDN/build); light on old phones; fits runtime theming |
 | App feel | One page load, then DOM swaps + a WebSocket | Seamless, no reloads; React would add a toolchain for the same result |
-| Grid | 8 columns × 4 rows per page | Landscape ~2:1; expresses every tile in the target design |
+| Grid | 8 columns × 4 rows per page | Landscape ~2:1 → near-square cells (circular gauges stay round); more content via scroll-snap *pages*, not more rows. Weighed 8×6, rejected (wide cells, smaller tiles). |
 | Tile sizes | Whole cells: 1×1, 2×1, 1×2, 2×2, 4×2 … up to 8×4 | Integer cells only; 1×1 is the floor |
 | Widget sizing | Each widget renders in tiers (compact → standard → expanded) via CSS container queries | One widget, many sizes, no JS size-branching |
 | Widget contract | A module exports `meta` + `mount(tile, ctx)` → `{ update, destroy }` | Every widget looks the same; the placer treats them uniformly |
@@ -81,6 +81,10 @@ A quick reference so we don't re-argue settled choices.
   - Turn on **Stay awake** (Developer options) so the phone doesn't sleep and reset the USB mode.
   - The reverse tunnel is per-connection: re-run `adb reverse tcp:8000 tcp:8000` after each replug or adb restart.
 
-### Step 4 — The grid, widget sizes, and snapping pages 🔲 (next)
+### Step 4 — The grid, widget sizes, and snapping pages 🔲 (in progress)
 
-- Planned: the theme (`themes/silver-dark.json`) for colors/font, then the 8×4 grid, the placement rule, tile sizes, and scroll-snap pages — turning `main.js` into the real placer.
+- Grid locked at **8×4** (reasoning in the decisions table).
+- 📝 Moved `themes/` and `layouts/` under `web/` → `web/themes/`, `web/layouts/`.
+- 💡 The server serves only the `web/` folder, so that's all the browser can fetch. The theme and layout JSON are read **only by the browser** (the server never touches them), so they belong with the other client assets under `web/`. Serving files from outside the web root would risk exposing `server/` over HTTP — not worth it.
+- Theme wiring: `web/themes/silver-dark.json` holds colors/font/radius as tokens → `main.js` fetches it and sets each as a CSS variable on `:root` → `web/css/app.css` (next) styles against those variables.
+- Still to do: self-host Inter; then the 8×4 grid, placement rule, tile sizes, and scroll-snap pages (`main.js` becomes the real placer).
