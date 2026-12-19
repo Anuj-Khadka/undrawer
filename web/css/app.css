@@ -9,18 +9,31 @@ body {
 }
 
 body {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: clamp(14px, 2.5vw, 30px);
+  display: flex;
   font-family: var(--font), system-ui, sans-serif;
-  color: var(--text);
-  background: linear-gradient(135deg, var(--bg-from), var(--bg-to));
+  color: var(--text, #f2f4f5);
+  background: var(--metal, #22252a);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Full-screen stage for the mounted widget */
+/* The widget tile — styled like a Mac keyboard key (keycap) */
 #app {
   position: relative;
-  min-height: 100svh;
-  box-sizing: border-box;
+  flex: 1;
+  min-height: 0;
   overflow: hidden;
+  border-radius: clamp(16px, 2.2vw, 26px);
+  background: var(--key, linear-gradient(180deg, #3a3e44 0%, #2a2d32 58%, #202327 100%));
+  box-shadow: var(
+    --key-shadow,
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.5),
+    0 4px 0 rgba(0, 0, 0, 0.55),
+    0 14px 24px -8px rgba(0, 0, 0, 0.7)
+  );
 }
 
 /* Clock widget — full-screen (expanded) layout */
