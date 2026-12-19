@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Green template: music</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400..800&family=Poppins:wght@400;500;600;700&family=Zilla+Slab:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div ref="{{ setRoot }}" onClickCapture="{{ guard }}" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerLeave="{{ up }}" style="width: {{w}}px; height: {{h}}px; container-type: size; position: relative; overflow: hidden; box-sizing: border-box; background: {{ground}}; color: {{ink}}; font-family: {{font}}; font-variant-numeric: lining-nums tabular-nums; user-select: none; touch-action: none">
+<svg width="0" height="0" aria-hidden="true" style="position: absolute">
+<symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7.5V12l3 2"></path></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"></path></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.6"></rect><rect x="13" y="3" width="8" height="8" rx="2.6"></rect><rect x="3" y="13" width="8" height="8" rx="2.6"></rect><rect x="13" y="13" width="8" height="8" rx="2.6"></rect></g></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4.5v-15L7 9z"></path><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9.5l5 5M21 9.5l-5 5"></path></symbol>
+<symbol id="i-low" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4.5v-15L7 9z"></path><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4.2 4.2 0 0 1 0 6"></path></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9v6h4l5 4.5v-15L7 9z"></path><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.2a8.2 8.2 0 0 1 0 11.6"></path></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M2 12h4.5L9.5 4l5 16 3-8H22"></path></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"></path></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"></path></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6v12l-9-6zM6 6h2.2v12H6z"></path></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M5 6v12l9-6zM15.8 6H18v12h-2.2z"></path></symbol>
+<symbol id="i-b10" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 7.5A9 9 0 1 1 3 13M5 3v4.5h4.5"></path><text x="12" y="16" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor">10</text></symbol>
+<symbol id="i-f10" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 7.5A9 9 0 1 0 21 13M19 3v4.5h-4.5"></path><text x="12" y="16" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor">10</text></symbol>
+<symbol id="art-bus" viewBox="0 0 400 400"><rect width="400" height="400" fill="#F0A04B"></rect>
+<circle cx="236" cy="196" r="118" fill="#FFE3B0"></circle>
+<path d="M0 250 90 168l62 56 70-88 96 104 82-54v214H0z" fill="#C2455A"></path>
+<path d="M0 286c110-46 250-40 400-6v120H0z" fill="#5C1A3C"></path>
+<path d="M0 346c130-34 270-32 400-10v64H0z" fill="#2E0D26"></path>
+<rect x="96" y="246" width="176" height="84" rx="14" fill="#FFF1DC"></rect>
+<path d="M110 262h30v28h-30zM148 262h30v28h-30zM186 262h30v28h-30zM224 262h34v40h-34z" fill="#C2455A"></path>
+<path d="M96 304h176v10H96z" fill="#F0A04B"></path>
+<circle cx="136" cy="332" r="15" fill="#2E0D26"></circle><circle cx="234" cy="332" r="15" fill="#2E0D26"></circle>
+<circle cx="136" cy="332" r="5" fill="#FFF1DC"></circle><circle cx="234" cy="332" r="5" fill="#FFF1DC"></circle></symbol>
+<symbol id="art-gears" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice"><rect width="480" height="270" fill="#D9E4DC"></rect>
+<circle cx="300" cy="140" r="196" fill="#B9CDBF"></circle>
+<g fill="none" stroke="#1D4A45"><circle cx="214" cy="128" r="76" stroke-width="22"></circle><circle cx="214" cy="128" r="91" stroke-width="14" stroke-dasharray="11 12.8"></circle><circle cx="214" cy="128" r="26" stroke-width="12"></circle><path d="M214 102V62M214 154v40M188 128h-40M240 128h40" stroke-width="12"></path></g>
+<g fill="none" stroke="#C9822B"><circle cx="352" cy="182" r="46" stroke-width="18"></circle><circle cx="352" cy="182" r="59" stroke-width="12" stroke-dasharray="9 9.5"></circle><circle cx="352" cy="182" r="15" stroke-width="9"></circle></g>
+<g fill="none" stroke="#B5403A"><circle cx="352" cy="68" r="26" stroke-width="14"></circle><circle cx="352" cy="68" r="36" stroke-width="9" stroke-dasharray="7 7.1"></circle></g>
+<circle cx="214" cy="128" r="9" fill="#B5403A"></circle></symbol>
+</svg><sc-if value="{{ isGreen }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; display: flex">
+<nav aria-label="Screens" style="width: 76px; flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" aria-label="{{ t.label }}" aria-pressed="{{ t.on }}" onClick="{{ t.go }}" style="width: 52px; height: 64px; border: 0; padding: 0; border-radius: {{navR}}; background: {{ t.bg }}; color: {{ t.iconInk }}; display: grid; place-items: center; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ t.icon }}"></use></svg></button>
+</sc-for>
+</nav><sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ true }}">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 4cqh 20px 6cqh 8px; box-sizing: border-box">
+<div style="display: flex; gap: 22px">
+<button type="button" aria-pressed="{{ isSong }}" onClick="{{ goSong }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 18px; font-weight: {{songWt}}; text-decoration: {{songLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">Spotify</button>
+<button type="button" aria-pressed="{{ isVideo }}" onClick="{{ goVideo }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 18px; font-weight: {{vidWt}}; text-decoration: {{vidLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">YouTube</button>
+</div>
+<div style="height: 33cqh; display: flex; flex-direction: column; justify-content: center">
+<sc-if value="{{ dragging }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 27cqh; line-height: .9; font-weight: 600">{{ now }}</div>
+</sc-if>
+<sc-if value="{{ resting }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; text-wrap: balance; font-size: {{titleG}}; line-height: 1.04; font-weight: 600; letter-spacing: -.01em">{{ title }}</h1>
+<div style="margin-top: 1.6cqh; font-size: 5.6cqh; font-weight: 500">{{ by }}</div>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-left: -10px"><button type="button" aria-label="{{ backLabel }}" onClick="{{ back }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ backIcon }}"></use></svg></button><div style="position: relative; width: 32cqh; height: 32cqh; flex: none; display: grid; place-items: center">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg)"><circle cx="50" cy="50" r="44" fill="none" stroke="#2A736A" stroke-width="9"></circle><circle cx="50" cy="50" r="44" fill="none" stroke="#E9B14C" stroke-width="9" stroke-dasharray="{{ ringDash }}"></circle></svg>
+<button type="button" aria-label="{{ playLabel }}" onClick="{{ toggle }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; position: relative; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center"><svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ playIcon }}"></use></svg></button>
+</div><button type="button" aria-label="{{ fwdLabel }}" onClick="{{ fwd }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ fwdIcon }}"></use></svg></button><sc-if value="{{ isSong }}" hint-placeholder-val="{{ true }}"><div style="margin-left: 10px; font-size: 5.6cqh; line-height: 1.3; font-weight: 600">{{ now }}<br>{{ total }}</div></sc-if></div>
+</main>
+<sc-if value="{{ isSong }}" hint-placeholder-val="{{ true }}">
+<svg role="img" aria-label="Album cover: a bus driving under a low sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 80cqh; height: 80cqh; align-self: center; margin-right: 10cqh; border-radius: 10px"><use href="#art-bus"></use></svg>
+</sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<div style="width: 53cqw; flex: none; align-self: center"><svg role="img" aria-label="Video thumbnail: the gears inside a watch" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 100%; border-radius: 10px 0 0 10px"><use href="#art-gears"></use></svg><div style="display: flex; justify-content: space-between; padding: 10px 28px 0 0; margin-bottom: -34px; font-size: 5.6cqh; font-weight: 600"><span>{{ now }}</span><span>{{ total }}</span></div></div>
+</sc-if>
+
+</sc-if>
+<sc-if value="{{ isClock }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7cqh 0 5cqh 8px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; padding-right: 32px; font-size: 6.2cqh; font-weight: 500"><span>{{ date }}</span><span>{{ ampm }}</span></div>
+<h1 style="margin: 0; font-size: {{timeG}}; line-height: .8; font-weight: 600; letter-spacing: -.03em; white-space: nowrap">{{ time }}</h1>
+<div style="font-size: 5.6cqh; font-weight: 500"><button type="button" onClick="{{ goPlayer }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; text-align: left">Night Bus Home, Paper Lanterns</button></div>
+</main>
+<svg role="img" aria-label="Clock face" viewBox="0 0 200 200" style="width: 88cqh; height: 88cqh; flex: none; align-self: center; margin-right: 7cqh">
+<circle cx="100" cy="100" r="99" fill="#D9E4DC"></circle>
+<g fill="none" stroke="#123F3B" transform="rotate(-90 100 100)"><circle cx="100" cy="100" r="89" stroke-width="6" stroke-dasharray="1.1 8.22" stroke-dashoffset=".55"></circle><circle cx="100" cy="100" r="85" stroke-width="14" stroke-dasharray="3.4 41.106" stroke-dashoffset="1.7"></circle></g>
+<g stroke="#123F3B" stroke-linecap="round"><path d="M100 100V56" stroke-width="8" transform="{{ hourRot }}"></path><path d="M100 100V30" stroke-width="5" transform="{{ minRot }}"></path></g>
+<path d="M100 120V22" stroke="#B5403A" stroke-width="2" stroke-linecap="round" transform="{{ secRot }}"></path><circle cx="100" cy="100" r="6" fill="#B5403A"></circle>
+</svg>
+</sc-if>
+<sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 44px; padding: 6cqh 40px 6cqh 8px; box-sizing: border-box">
+<div style="position: relative; width: 84cqh; height: 84cqh; flex: none; display: grid; place-items: center; text-align: center">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg)"><circle cx="50" cy="50" r="45" fill="none" stroke="#2A736A" stroke-width="8"></circle><circle cx="50" cy="50" r="45" fill="none" stroke="#E9B14C" stroke-width="8" stroke-dasharray="96.1 300"></circle></svg>
+<div style="position: relative"><div style="font-size: 30cqh; line-height: .9; font-weight: 600; letter-spacing: -.02em">34%</div><h1 style="margin: 2cqh 0 0; font-size: 5.6cqh; font-weight: 500">Processor in use</h1></div>
+</div>
+<div style="flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between">
+<sc-for list="{{ apps }}" as="a" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 1.4cqh">
+<div style="display: flex; justify-content: space-between; font-size: 6.2cqh; line-height: 1.1; font-weight: 600"><span>{{ a.name }}</span><span>{{ a.pct }}%</span></div>
+</div>
+</sc-for>
+<div style="padding-top: 3cqh; border-top: 2px solid #2A736A; display: flex; flex-direction: column; gap: 1cqh; font-size: 5.4cqh; font-weight: 500"><span>Memory 11.2 of 16 GB</span><span>Battery 82%, charging</span></div>
+</div>
+</main>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isBlue }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column">
+<sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 3cqh 36px 0"><div style="display: flex; gap: 22px">
+<button type="button" aria-pressed="{{ isSong }}" onClick="{{ goSong }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: {{songWt}}; text-decoration: {{songLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">Spotify</button>
+<button type="button" aria-pressed="{{ isVideo }}" onClick="{{ goVideo }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: {{vidWt}}; text-decoration: {{vidLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">YouTube</button>
+</div><nav aria-label="Screens" style="display: flex; gap: 26px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.go }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: 500; color: {{ t.ink }}">{{ t.label }}</button>
+</sc-for>
+</nav></div><main style="flex: 1; min-height: 0; display: flex; align-items: center; gap: 28px; padding: 0 36px">
+<div style="flex: 1; min-width: 0"><div style="height: 40cqh; display: flex; flex-direction: column; justify-content: center">
+<sc-if value="{{ dragging }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 36cqh; line-height: .9; font-weight: 600; letter-spacing: -.04em">{{ now }}</div>
+</sc-if>
+<sc-if value="{{ resting }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; text-wrap: balance; font-size: {{titleB}}; line-height: 1.08; font-weight: 600; letter-spacing: -.035em">{{ title }}</h1>
+<div style="margin-top: 1.6cqh; font-size: 5.6cqh; font-weight: 400">{{ by }}</div>
+</sc-if>
+</div></div>
+<sc-if value="{{ isSong }}" hint-placeholder-val="{{ true }}">
+<svg role="img" aria-label="Album cover: a bus driving under a low sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 38cqh; height: 38cqh; border-radius: 22px"><use href="#art-bus"></use></svg>
+</sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<svg role="img" aria-label="Video thumbnail: the gears inside a watch" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; height: 38cqh; aspect-ratio: 16 / 9; border-radius: 22px"><use href="#art-gears"></use></svg>
+</sc-if>
+</main><div style="position: relative; height: 27cqh; flex: none; background: #26396B; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pctW}}; background: #3F66C9; transition: {{fillT}}"></div>
+<div style="position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; font-size: 5.4cqh; font-weight: 500"><span style="width: 70px">{{ now }}</span><div style="display: flex; align-items: center; gap: 26px"><button type="button" aria-label="{{ backLabel }}" onClick="{{ back }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ backIcon }}"></use></svg></button><button type="button" aria-label="{{ playLabel }}" onClick="{{ toggle }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 80px; height: 80px; border-radius: 50%; background: #FFFFFF; color: #1B2B52; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ playIcon }}"></use></svg></button><button type="button" aria-label="{{ fwdLabel }}" onClick="{{ fwd }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ fwdIcon }}"></use></svg></button></div><span style="width: 70px; text-align: right">{{ total }}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ isClock }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 3cqh 36px 0"><div style="font-size: 17px; font-weight: 500">{{ date }}</div><nav aria-label="Screens" style="display: flex; gap: 26px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.go }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: 500; color: {{ t.ink }}">{{ t.label }}</button>
+</sc-for>
+</nav></div><main style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center"><h1 style="margin: 0; font-size: {{timeB}}; line-height: .8; font-weight: 600; letter-spacing: -.05em; white-space: nowrap">{{ time }}</h1></main><div style="position: relative; height: 17cqh; flex: none; background: #26396B; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pctW}}; background: #3F66C9; transition: {{fillT}}"></div>
+<div style="position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; font-size: 5.4cqh; font-weight: 500"><button type="button" onClick="{{ goPlayer }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; text-align: left">Night Bus Home, Paper Lanterns</button><span>{{ ampm }}</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 3cqh 36px 0"><h1 style="margin: 0; font-size: 17px; font-weight: 500">Processor in use</h1><nav aria-label="Screens" style="display: flex; gap: 26px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.go }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: 500; color: {{ t.ink }}">{{ t.label }}</button>
+</sc-for>
+</nav></div><main style="flex: 1; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 0 36px">
+<div style="font-size: 54cqh; line-height: .8; font-weight: 600; letter-spacing: -.06em">34%</div>
+<div style="width: 300px; display: flex; flex-direction: column; gap: 2.4cqh"><sc-for list="{{ apps }}" as="a" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 1.4cqh">
+<div style="display: flex; justify-content: space-between; font-size: 5.6cqh; line-height: 1.1; font-weight: 600"><span>{{ a.name }}</span><span>{{ a.pct }}%</span></div>
+</div>
+</sc-for></div>
+</main><div style="position: relative; height: 17cqh; flex: none; background: #26396B; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pctW}}; background: #3F66C9; transition: {{fillT}}"></div>
+<div style="position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; font-size: 5.4cqh; font-weight: 500"><span>Memory 11.2 of 16 GB</span><span>Battery 82%, charging</span></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isPlum }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{fillW}}; background: #8A2C4C; transition: {{fillT}}"></div>
+<div style="position: absolute; inset: 0; display: flex">
+<nav aria-label="Screens" style="width: 76px; flex: none; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" aria-label="{{ t.label }}" aria-pressed="{{ t.on }}" onClick="{{ t.go }}" style="width: 52px; height: 64px; border: 0; padding: 0; border-radius: {{navR}}; background: {{ t.bg }}; color: {{ t.iconInk }}; display: grid; place-items: center; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ t.icon }}"></use></svg></button>
+</sc-for>
+</nav><sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 4cqh 24px 5cqh 8px; box-sizing: border-box">
+<div style="display: flex; gap: 22px">
+<button type="button" aria-pressed="{{ isSong }}" onClick="{{ goSong }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: {{songWt}}; text-decoration: {{songLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">Spotify</button>
+<button type="button" aria-pressed="{{ isVideo }}" onClick="{{ goVideo }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: {{vidWt}}; text-decoration: {{vidLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">YouTube</button>
+</div>
+<div style="height: 36cqh; display: flex; flex-direction: column; justify-content: center">
+<sc-if value="{{ dragging }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 34cqh; line-height: .9; font-weight: 700; font-stretch: 75%; letter-spacing: -.02em">{{ now }}</div>
+</sc-if>
+<sc-if value="{{ resting }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; text-wrap: balance; font-size: {{titleP}}; line-height: .98; font-weight: 700; font-stretch: 70%; letter-spacing: -.01em">{{ title }}</h1>
+<div style="margin-top: 2cqh; font-size: 5.4cqh; font-weight: 500">{{ by }}</div>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 18px; margin-left: -10px"><button type="button" aria-label="{{ backLabel }}" onClick="{{ back }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ backIcon }}"></use></svg></button><button type="button" aria-label="{{ playLabel }}" onClick="{{ toggle }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 80px; height: 80px; border-radius: 50%; background: #FFF7F0; color: #531A38; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ playIcon }}"></use></svg></button><button type="button" aria-label="{{ fwdLabel }}" onClick="{{ fwd }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ fwdIcon }}"></use></svg></button></div>
+<div style="display: flex; justify-content: space-between; font-size: 5cqh; font-weight: 600"><span>{{ now }}</span><span>{{ total }}</span></div>
+</main>
+<sc-if value="{{ isSong }}" hint-placeholder-val="{{ false }}">
+<svg role="img" aria-label="Album cover: a bus driving under a low sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 100cqh; height: 100cqh"><use href="#art-bus"></use></svg>
+</sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<svg role="img" aria-label="Video thumbnail: the gears inside a watch" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 53cqw; height: 100cqh"><use href="#art-gears"></use></svg>
+</sc-if>
+
+</sc-if>
+<sc-if value="{{ isClock }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 22px; padding-left: 8px; box-sizing: border-box">
+<h1 aria-label="{{ time }}" style="margin: 0; font-size: 56cqh; line-height: .8; font-weight: 700; font-stretch: 70%; letter-spacing: -.02em">{{ hh }}<br>{{ mm }}</h1>
+<div style="align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; padding: 8cqh 0; box-sizing: border-box; font-size: 5.8cqh; line-height: 1.25; font-weight: 500"><span>{{ weekday }}<br>{{ monthday }}</span><span>{{ ampm }}</span></div>
+</main>
+<button type="button" aria-label="Open the player: Night Bus Home, Paper Lanterns" onClick="{{ goPlayer }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; flex: none"><svg role="img" aria-label="Album cover: a bus driving under a low sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 100cqh; height: 100cqh"><use href="#art-bus"></use></svg></button>
+</sc-if>
+<sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 36px; padding: 7cqh 32px 7cqh 8px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; justify-content: space-between">
+<h1 style="margin: 0; font-size: 5.6cqh; font-weight: 500">Processor in use</h1>
+<div style="font-size: 50cqh; line-height: .8; font-weight: 700; font-stretch: 66%; letter-spacing: -.02em">34%</div>
+<div style="display: flex; flex-direction: column; gap: 1.2cqh; font-size: 5cqh; font-weight: 500"><span>Memory 11.2 of 16 GB</span><span>Battery 82%, charging</span></div>
+</div>
+<div style="display: flex; flex-direction: column; justify-content: space-between"><sc-for list="{{ apps }}" as="a" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 1.4cqh">
+<div style="display: flex; justify-content: space-between; font-size: 6cqh; line-height: 1.1; font-weight: 600"><span>{{ a.name }}</span><span>{{ a.pct }}%</span></div>
+<div aria-hidden="true" style="height: 5px; background: rgba(255,247,240,.22)"><div style="height: 5px; width: {{ a.w }}; background: #F0A04B"></div></div>
+</div>
+</sc-for></div>
+</main>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isSilver }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 14px; display: flex; gap: 14px">
+<sc-if value="{{ showRail }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Screens" style="position: relative; width: 68px; flex: none; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 0; border-radius: 34px; background: {{glass}}; box-shadow: {{glassSh}};">
+<div aria-hidden="true" style="position: absolute; left: 8px; top: 8px; width: 52px; height: 80px; border-radius: 26px; background: {{ markBg }}; transform: {{ markAt }}; transition: {{ markT }}"></div>
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+<button type="button" aria-label="{{ t.label }}" aria-pressed="{{ t.on }}" onClick="{{ t.go }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 52px; height: 80px; border-radius: 26px; position: relative; background: {{ t.bg }}; color: {{ t.iconInk }}; transition: color .25s; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ t.icon }}"></use></svg></button>
+</sc-for>
+</nav>
+</sc-if>
+<sc-if value="{{ isVoice }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 10px 18px 6px; box-sizing: border-box">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.045em"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: {{red}}"></span>Listening</h1>
+<span style="font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -.04em">{{ voiceTime }}</span>
+</div>
+<div role="img" aria-label="Live sound wave of your voice" style="height: 236px; display: flex; align-items: center; justify-content: space-between">
+<sc-for list="{{ voice }}" as="b" hint-placeholder-count="64"><div data-bar="voice" style="width: 7px; border-radius: 4px; height: {{ b.h }}; background: {{ b.c }}; transition: {{ voiceT }}"></div></sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 21px; font-weight: 600">{{ time }} {{ ampm }}</span><button type="button" onClick="{{ goHome }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 52px; padding: 0 26px; border-radius: 26px; font-size: 18px; font-weight: 600; background: {{glass}}; box-shadow: {{glassSh}};">Back to Home</button></div>
+</main>
+</sc-if>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; gap: 12px">
+<section aria-label="Now playing" data-tile="1" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 20px 22px 14px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 34px; background: {{hard}}; box-shadow: {{hardSh}}; color: #FFFFFF;">
+<div style="display: flex; align-items: center; gap: 18px"><sc-if value="{{ isSong }}" hint-placeholder-val="{{ false }}">
+<svg data-art="song" role="img" aria-label="Album cover: a bus driving under a low sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 120px; height: 120px; filter: {{artFilter}}; border-radius: 20px; box-shadow: {{artSh}}"><use href="#art-bus"></use></svg>
+</sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<svg data-art="video" role="img" aria-label="Video thumbnail: the gears inside a watch" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 160px; height: 120px; border-radius: 20px; box-shadow: {{artSh}}"><use href="#art-gears"></use></svg>
+</sc-if>
+<div data-title="1" style="flex: 1; min-width: 0"><div style="font-size: {{titleH}}; line-height: 1.06; font-weight: 700; letter-spacing: -.04em">{{ title }}</div><div style="margin-top: 6px; font-size: 18px; font-weight: 500; color: #C9CDD2">{{ by }}</div></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="display: flex"><div aria-hidden="true" data-wave="bars" onClick="{{ tapWave }}" style="flex: 1; min-width: 0; height: 58px; display: flex; align-items: center; justify-content: space-between">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="40"><div data-bar="bars" style="width: 4px; border-radius: 2px; transition: height .18s ease; height: {{ b.h }}; background: {{ b.c }}"></div></sc-for>
+</div></div><div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 600"><span>{{ now }}</span><span>{{ total }}</span></div></div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 22px"><button type="button" aria-label="{{ backLabel }}" onClick="{{ back }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ backIcon }}"></use></svg></button><button type="button" data-play="1" aria-label="{{ playLabel }}" onClick="{{ toggle }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 72px; height: 72px; flex: none; border-radius: 50%; background: #B94237; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); display: grid; place-items: center"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ playIcon }}"></use></svg></button><button type="button" aria-label="{{ fwdLabel }}" onClick="{{ fwd }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ fwdIcon }}"></use></svg></button></div>
+</section>
+<div style="width: 396px; flex: none; display: flex; flex-direction: column; gap: 12px">
+<button type="button" data-tile="1" data-tilt="1" aria-label="Open the clock" onClick="{{ goClock }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; flex: 1; min-height: 0; box-sizing: border-box; padding: 18px 24px 22px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; border-radius: 34px; background: {{glass}}; box-shadow: {{glassSh}};">
+<span style="display: flex; justify-content: space-between; align-self: stretch; font-size: 17px; font-weight: 600"><span>{{ date }}</span><span>{{ ampm }}</span></span>
+<span data-time="1" style="display: block; font-size: 124px; line-height: .76; font-weight: 700; letter-spacing: -.06em">{{ time }}</span>
+</button>
+<div style="height: 196px; flex: none; display: flex; gap: 12px">
+<button type="button" data-tile="1" data-tilt="1" aria-label="Open activity. Processor 34 percent in use" onClick="{{ goActivity }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; position: relative; width: 196px; flex: none; display: grid; place-items: center; border-radius: 34px; background: {{glass}}; box-shadow: {{glassSh}};">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 16px; width: 164px; height: 164px; transform: rotate(-90deg)"><circle cx="50" cy="50" r="45" fill="none" stroke="{{ track }}" stroke-width="9"></circle><circle data-ring="1" cx="50" cy="50" r="45" fill="none" stroke="{{ red }}" stroke-width="9" stroke-linecap="round" stroke-dasharray="96.1 300"></circle></svg>
+<span style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 42px; line-height: 1; font-weight: 700; letter-spacing: -.05em">{{ load }}</span><span style="font-size: 15px; font-weight: 600">Processor</span></span>
+</button>
+<div data-tile="1" data-vol="1" onPointerDown="{{ volDown }}" onPointerMove="{{ volMove }}" onPointerUp="{{ volUp }}" onPointerLeave="{{ volUp }}" style="position: relative; width: 82px; flex: none; overflow: hidden; cursor: ns-resize; border-radius: 34px; outline: {{volRing}}; background: {{hard}}; box-shadow: {{hardSh}}; color: #FFFFFF;">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: {{volH}}; transition: height .14s ease-out; background: linear-gradient(100deg, #D3D8DB, #F4F6F6 50%, #C3C9CE)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 20px; display: grid; place-items: center; color: #B94237"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ volIcon }}"></use></svg></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-size: 20px; font-weight: 700; mix-blend-mode: difference; color: #FFFFFF; opacity: {{volShow}}; transition: opacity .25s">{{ vol }}</div>
+<input type="range" aria-label="Volume" min="0" max="100" step="5" value="{{ vol }}" onChange="{{ volKey }}" onFocus="{{ volFocus }}" onBlur="{{ volBlur }}" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 8px; margin: 0; opacity: 0; pointer-events: none">
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<button type="button" data-tile="1" data-tilt="1" data-flip="mem" onClick="{{ memFlip }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 28px; background: {{glass}}; box-shadow: {{glassSh}};"><span style="font-size: {{memSm}}; line-height: 26px; font-weight: 700; letter-spacing: -.04em">{{ mem }}</span><span style="font-size: 14px; font-weight: 600">Memory</span></button>
+<button type="button" data-tile="1" data-tilt="1" data-flip="bat" onClick="{{ batFlip }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 28px; background: {{glass}}; box-shadow: {{glassSh}};"><span style="font-size: {{batSm}}; line-height: 26px; font-weight: 700; letter-spacing: -.04em">{{ bat }}</span><span style="font-size: 14px; font-weight: 600">Battery</span></button>
+</div>
+</div>
+</div>
+</main>
+</sc-if>
+<sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="flex: 1; min-height: 0; display: flex; gap: 12px">
+<div style="flex: 1; min-width: 0; box-sizing: border-box; padding: 12px 26px 24px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 34px; background: {{glass}}; box-shadow: {{glassSh}};" data-tile="1">
+<div style="display: flex; gap: 22px">
+<button type="button" aria-pressed="{{ isSong }}" onClick="{{ goSong }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: {{songWt}}; text-decoration: {{songLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">Spotify</button>
+<button type="button" aria-pressed="{{ isVideo }}" onClick="{{ goVideo }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; height: 44px; font-size: 17px; font-weight: {{vidWt}}; text-decoration: {{vidLn}}; text-underline-offset: 7px; text-decoration-thickness: 2px">YouTube</button>
+</div>
+<div data-title="1" style="height: 42cqh; display: flex; flex-direction: column; justify-content: flex-end">
+<sc-if value="{{ dragging }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 34cqh; line-height: .9; font-weight: 700; letter-spacing: -.06em">{{ now }}</div>
+</sc-if>
+<sc-if value="{{ resting }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; text-wrap: balance; font-size: {{titleS}}; line-height: 1.04; font-weight: 700; letter-spacing: -.05em">{{ title }}</h1>
+<div style="margin-top: 8px; font-size: 5.4cqh; font-weight: 500; color: {{sub}}">{{ by }}</div>
+</sc-if>
+</div>
+</div>
+<sc-if value="{{ isSong }}" hint-placeholder-val="{{ false }}">
+<svg data-art="song" role="img" aria-label="Album cover: a bus driving under a low sun" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 271px; height: 100%; filter: {{artFilter}}; border-radius: 34px; box-shadow: {{artSh}}"><use href="#art-bus"></use></svg>
+</sc-if>
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ false }}">
+<svg data-art="video" role="img" aria-label="Video thumbnail: the gears inside a watch" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid slice" style="display: block; flex: none; width: 356px; height: 100%; border-radius: 34px; box-shadow: {{artSh}}"><use href="#art-gears"></use></svg>
+</sc-if>
+</div>
+<div data-tile="1" style="flex: none; height: 100px; padding: 0 28px 0 12px; box-sizing: border-box; display: flex; align-items: center; gap: 10px; border-radius: 34px; background: {{hard}}; box-shadow: {{hardSh}}; color: #FFFFFF;">
+<button type="button" aria-label="{{ backLabel }}" onClick="{{ back }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ backIcon }}"></use></svg></button><button type="button" data-play="1" aria-label="{{ playLabel }}" onClick="{{ toggle }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 72px; height: 72px; flex: none; border-radius: 50%; background: #B94237; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); display: grid; place-items: center"><svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ playIcon }}"></use></svg></button><button type="button" aria-label="{{ fwdLabel }}" onClick="{{ fwd }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ fwdIcon }}"></use></svg></button>
+<span style="width: 56px; flex: none; font-size: 5.2cqh; font-weight: 600">{{ now }}</span><div aria-hidden="true" data-wave="bars" onClick="{{ tapWave }}" style="flex: 1; min-width: 0; height: 60px; display: flex; align-items: center; justify-content: space-between">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="54"><div data-bar="bars" style="width: 4px; border-radius: 2px; transition: height .18s ease; height: {{ b.h }}; background: {{ b.c }}"></div></sc-for>
+</div><span style="width: 66px; flex: none; text-align: right; font-size: 5.2cqh; font-weight: 600">{{ total }}</span>
+</div>
+</main>
+</sc-if>
+<sc-if value="{{ isClock }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div data-tile="1" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 20px 28px 28px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 34px; background: {{glass}}; box-shadow: {{glassSh}};">
+<div style="display: flex; justify-content: space-between; font-size: 5.2cqh; line-height: 1.2; font-weight: 600"><span>{{ date }}</span><span>{{ ampm }}</span></div>
+<h1 style="margin: 0 0 0 -8px; font-size: 68cqh; line-height: .75; font-weight: 700; letter-spacing: -.065em; white-space: nowrap"><button type="button" data-time="1" aria-label="{{ time }}. Switch between 12 and 24 hours" onClick="{{ flip24 }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: block; letter-spacing: inherit; line-height: inherit">{{ time }}</button></h1>
+</div>
+<div data-tile="1" style="flex: none; height: 66px; padding: 0 28px; box-sizing: border-box; display: flex; align-items: center; gap: 28px; border-radius: 33px; font-size: 5cqh; font-weight: 500; background: {{hard}}; box-shadow: {{hardSh}}; color: #FFFFFF;"><button type="button" onClick="{{ goPlayer }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; text-align: left">{{ nowp }}</button><div aria-hidden="true" data-wave="bars" onClick="{{ tapWave }}" style="flex: 1; min-width: 0; height: 34px; display: flex; align-items: center; justify-content: space-between">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="60"><div data-bar="bars" style="width: 4px; border-radius: 2px; transition: height .18s ease; height: {{ b.h }}; background: {{ b.c }}"></div></sc-for>
+</div></div>
+</main>
+</sc-if>
+<sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; min-width: 0; display: flex; gap: 12px">
+<div data-tile="1" style="width: 352px; flex: none; box-sizing: border-box; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 34px; background: {{hard}}; box-shadow: {{hardSh}}; color: #FFFFFF;">
+<h1 style="margin: 0; font-size: 5cqh; font-weight: 600">{{ loadName }}</h1>
+<div style="font-size: 33cqh; line-height: .8; font-weight: 700; letter-spacing: -.06em; margin-left: -6px">{{ load }}</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div aria-hidden="true" data-wave="history" onClick="{{ tapWave }}" style="height: 84px; display: flex; align-items: flex-end; justify-content: space-between">
+<sc-for list="{{ history }}" as="b" hint-placeholder-count="40"><div data-bar="history" style="width: 4px; border-radius: 2px; transition: height .18s ease; height: {{ b.h }}; background: {{ b.c }}"></div></sc-for>
+</div><span style="font-size: 4.2cqh; font-weight: 500; color: #C9CDD2">Last 60 seconds</span></div>
+</div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div data-tile="1" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 10px 26px 12px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 34px; background: {{glass}}; box-shadow: {{glassSh}};">
+<sc-for list="{{ apps }}" as="a" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ a.on }}" onClick="{{ a.pick }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; position: relative; min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 1.4cqh; opacity: {{ a.op }}; transition: opacity .25s">
+<span style="display: flex; justify-content: space-between; font-size: 5.2cqh; line-height: 1.1; font-weight: 600"><span>{{ a.name }}</span><span>{{ a.pct }}%</span></span>
+<span aria-hidden="true" style="display: block; height: 5px; background: {{track}}"><span data-grow="1" style="display: block; height: 5px; width: {{ a.w }}; background: {{red}}; transform-origin: 0 50%"></span></span>
+</button>
+</sc-for>
+</div>
+<div style="flex: none; display: flex; gap: 12px"><button type="button" data-tile="1" data-tilt="1" data-flip="mem" onClick="{{ memFlip }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; flex: 1; min-width: 0; height: 84px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; border-radius: 30px; background: {{glass}}; box-shadow: {{glassSh}};"><span style="font-size: 4.4cqh; font-weight: 600">Memory</span><span style="font-size: {{memLg}}; font-weight: 700; letter-spacing: -.04em">{{ mem }}</span></button><button type="button" data-tile="1" data-tilt="1" data-flip="bat" onClick="{{ batFlip }}" style="border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; flex: 1; min-width: 0; height: 84px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; border-radius: 30px; background: {{glass}}; box-shadow: {{glassSh}};"><span style="font-size: 4.4cqh; font-weight: 600">Battery</span><span style="font-size: {{batLg}}; font-weight: 700; letter-spacing: -.04em">{{ bat }}</span></button></div>
+</div>
+</main>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}">
+<div ref="{{ setSheen }}" aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 45%; opacity: 0; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.13), rgba(255,255,255,0))"></div>
+<div ref="{{ setGlow }}" aria-hidden="true" style="position: absolute; left: -170px; top: -170px; width: 340px; height: 340px; border-radius: 50%; opacity: 0; transition: opacity .35s; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,.17), rgba(255,255,255,0) 68%)"></div>
+<div ref="{{ setRing }}" aria-hidden="true" style="position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; box-sizing: border-box; border-radius: 50%; border: 2px solid #FFFFFF; opacity: 0; pointer-events: none"></div>
+</sc-if>
+<sc-if value="{{ isPlayer }}" hint-placeholder-val="{{ true }}">
+<input type="range" aria-label="Position" min="0" max="{{ dur }}" step="5" value="{{ pos }}" onChange="{{ seek }}" onFocus="{{ focus }}" onBlur="{{ blur }}" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 8px; margin: 0; opacity: 0; pointer-events: none">
+<div aria-hidden="true" style="position: absolute; inset: 4px; border-radius: 24px; border: {{ring}}; pointer-events: none"></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["green", "blue", "plum", "silver", "dark"], "default": "green"}, "start": {"editor": "enum", "options": ["home", "song", "video", "clock", "activity", "voice"], "default": "song"}, "w": {"editor": null, "default": 914}, "h": {"editor": null, "default": 411}, "$preview": {"width": 914, "height": 411}}'>
+class Component extends DCLogic {
+  state = { screen: this.props.start ?? 'song', last: 'song', songPos: 84, track: 0, h24: false, mem: false, bat: false, app: null, shown: null, volOn: false, videoPos: 312, beat: 40, vol: 60, volFocus: false, playing: true, drag: false, focus: false, date: new Date() };
+  // Motion (Silver dark only). Everything below uses element.animate, and stays off when Reduce Motion is on.
+  setRoot = el => { this.root = el; };
+  setGlow = el => { this.glow = el; };
+  setRing = el => { this.ring = el; };
+  setSheen = el => { this.sheen = el; };
+  fx() { return this.props.theme === 'dark' && !!this.root && !window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  all(q) { return this.root ? Array.from(this.root.querySelectorAll(q)) : []; }
+  play(el, frames, o) { return el && el.animate(frames, { duration: 460, easing: 'cubic-bezier(.3,1.45,.5,1)', fill: 'backwards', ...o }); }
+  spot(e) { const b = this.root.getBoundingClientRect(), k = b.width / this.root.offsetWidth || 1; return { x: (e.clientX - b.left) / k, y: (e.clientY - b.top) / k }; }
+  order() { return ['home', 'clock', 'player', 'activity']; }
+  place(x) { return this.order().indexOf(x === 'song' || x === 'video' ? 'player' : x); }
+  press(e) {
+    const el = e.target.closest('button, [data-tilt]'); if (!el) return;
+    const b = el.getBoundingClientRect(), fx = (e.clientX - b.left) / b.width - .5, fy = (e.clientY - b.top) / b.height - .5;
+    el.style.transition = 'transform .12s ease-out, color .25s, opacity .25s';
+    el.style.transform = el.hasAttribute('data-tilt') ? `perspective(600px) rotateX(${-fy * 14}deg) rotateY(${fx * 14}deg) scale(.97)` : 'scale(.88)';
+    this.held = el;
+  }
+  release() {
+    const el = this.held; this.held = null; clearTimeout(this.hold); if (!el) return;
+    el.style.transition = 'transform .5s cubic-bezier(.3,1.9,.5,1), color .25s, opacity .25s'; el.style.transform = 'none';
+  }
+  touch(e, down) {
+    const p = this.spot(e);
+    this.glow.style.transform = `translate(${p.x}px, ${p.y}px)`; this.glow.style.opacity = 1;
+    if (down) this.ring.animate([{ transform: `translate(${p.x}px, ${p.y}px) scale(.15)`, opacity: .5 }, { transform: `translate(${p.x}px, ${p.y}px) scale(1)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.2,.7,.3,1)' });
+  }
+  enter(from, to) {
+    const main = this.root.querySelector('main'), tiles = this.all('[data-tile], main [data-art]'), zoom = this.from; this.from = null;
+    const a = this.place(from), b = this.place(to), dir = this.dir || (b >= a ? 1 : -1); this.dir = 0;
+    if (to === 'voice') this.all('[data-bar=voice]').forEach((el, i) => this.play(el, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { delay: Math.abs(i - 31.5) * 12, duration: 520 }));
+    else if (from === 'voice') this.play(main, [{ transform: 'scale(1.12)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'ease-out' });
+    else if (zoom) {
+      const m = main.getBoundingClientRect(), o = `${(zoom.left + zoom.width / 2 - m.left) / m.width * 100}% ${(zoom.top + zoom.height / 2 - m.top) / m.height * 100}%`;
+      this.play(main, [{ transform: 'scale(.4)', opacity: 0, transformOrigin: o }, { transform: 'scale(1)', opacity: 1, transformOrigin: o }], { duration: 480, easing: 'cubic-bezier(.25,1.2,.4,1)' });
+    } else tiles.forEach((el, i) => this.play(el, [{ transform: `translateY(${dir * 70}px) scale(.94)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: i * 45 }));
+    this.sheen.animate([{ transform: 'translateX(-70%) skewX(-18deg)', opacity: 1 }, { transform: 'translateX(230%) skewX(-18deg)', opacity: 1 }], { duration: 950, easing: 'ease-in-out' });
+    this.all('[data-grow]').forEach((el, i) => this.play(el, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { delay: 180 + i * 60, duration: 620, easing: 'cubic-bezier(.2,.9,.3,1)' }));
+    this.all('[data-bar=history]').forEach((el, i) => this.play(el, [{ transform: 'scaleY(0)', transformOrigin: '50% 100%' }, { transform: 'scaleY(1)', transformOrigin: '50% 100%' }], { delay: 120 + i * 12, duration: 420 }));
+    this.all('[data-ring]').forEach(el => el.animate([{ strokeDasharray: '0 300' }, { strokeDasharray: '96.1 300' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.3,1)' }));
+    if (to === 'home' || to === 'activity') this.countTo(34, 0);
+  }
+  countTo(n, start) {
+    cancelAnimationFrame(this.raf); const t0 = performance.now(), from = start ?? this.state.shown ?? 34;
+    const run = t => { const k = Math.min(1, (t - t0) / 650), v = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))); if (v !== this.state.shown) this.setState({ shown: v }); if (k < 1) this.raf = requestAnimationFrame(run); };
+    this.raf = requestAnimationFrame(run);
+  }
+  breathe() {
+    const s = this.state, on = this.fx() && s.playing && !s.drag && ['home', 'song', 'video'].includes(s.screen);
+    this.all('[data-bar=bars]').forEach((el, i) => {
+      if (on && !el.wave) el.wave = el.animate([{ transform: 'scaleY(1)' }, { transform: `scaleY(${.5 + .35 * Math.abs(Math.sin(i * 7.3))})` }], { duration: 380 + 260 * Math.abs(Math.sin(i * 3.1)), delay: -i * 60, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+      if (!on && el.wave) { el.wave.cancel(); el.wave = null; }
+    });
+  }
+  moved(was) {
+    const s = this.state;
+    if (was.screen !== s.screen) this.enter(was.screen, s.screen);
+    else if (was.track !== s.track) {
+      const d = this.side || 1; this.side = 0;
+      this.all('[data-art]').forEach(el => this.play(el, [{ transform: `translateX(${d * 90}px) rotate(${d * 5}deg) scale(.86)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520 }));
+      this.all('[data-title]').forEach(el => this.play(el, [{ transform: `translateX(${d * 46}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { delay: 60 }));
+    }
+    if (was.playing !== s.playing) this.all('[data-play]').forEach(el => {
+      el.animate([{ boxShadow: '0 0 0 0 rgba(232,96,79,.65)' }, { boxShadow: '0 0 0 24px rgba(232,96,79,0)' }], { duration: 620, easing: 'ease-out' });
+      this.play(el.firstElementChild, [{ transform: 'scale(.3) rotate(-70deg)' }, { transform: 'none' }]);
+    });
+    if (was.screen === s.screen && (was.h24 !== s.h24 || was.date.getMinutes() !== s.date.getMinutes())) this.all('[data-time]').forEach(el => this.play(el, [{ transform: 'translateY(45%)', opacity: 0 }, { transform: 'none', opacity: 1 }]));
+    for (const k of ['mem', 'bat']) if (was[k] !== s[k]) this.all(`[data-flip=${k}] > span`).forEach(el => this.play(el, [{ transform: 'perspective(300px) rotateX(90deg)', opacity: 0 }, { transform: 'none', opacity: 1 }]));
+    if (was.app !== s.app) this.countTo(s.app ? s.app.pct : 34);
+  }
+  componentDidMount() {
+    this.was = this.state; if (this.fx()) this.enter('home', this.state.screen); this.breathe();
+    this.listen();
+    this.timer = setInterval(() => this.setState(s => {
+      const v = s.screen === 'video' || (s.screen === 'home' && s.last === 'video'), k = v ? 'videoPos' : 'songPos', max = v ? 760 : [232, 198, 254][s.track];
+      return { date: new Date(), [k]: s.playing && !s.drag ? (s[k] + 1) % max : s[k] };
+    }), 1000);
+  }
+  componentDidUpdate() { const was = this.was; this.was = this.state; if (was && was !== this.state) { if (this.fx()) this.moved(was); else if (was.app !== this.state.app) this.setState({ shown: null }); this.breathe(); } this.listen(); }
+  listen() {
+    const on = this.state.screen === 'voice' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (on && !this.mic) this.mic = setInterval(() => this.setState(s => ({ beat: s.beat + 1 })), 110);
+    if (!on && this.mic) { clearInterval(this.mic); this.mic = null; }
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.mic); clearTimeout(this.hold); cancelAnimationFrame(this.raf); }
+  renderVals() {
+    const s = this.state, d = s.date, w = Number(this.props.w ?? 914), h = Number(this.props.h ?? 411);
+    const theme = this.props.theme ?? 'green';
+    const T = {
+      green: { ground: '#123F3B', ink: '#F3F6EE', font: "'Zilla Slab', Rockwell, serif", on: '#E9B14C', navR: '12px' },
+      blue: { ground: '#1B2B52', ink: '#FFFFFF', font: "Poppins, 'Century Gothic', sans-serif", on: 'transparent', navR: '0' },
+      silver: { ground: 'repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 1px, rgba(23,24,27,.012) 1px 3px), linear-gradient(112deg, #B9C0C5 0%, #E3E7E9 24%, #F4F6F6 46%, #CDD3D7 66%, #BAC1C7 80%, #DDE1E4 100%)', ink: '#17181B', sub: '#3A3D42', font: "Inter, 'Helvetica Neue', sans-serif", on: 'linear-gradient(170deg, #2B2D31, #0A0B0D 70%)', onInk: '#FFFFFF', navR: '0', glass: 'rgba(255,255,255,.5)', glassSh: 'inset 0 0 0 1px rgba(255,255,255,.75), 0 6px 14px -8px rgba(23,24,27,.4)', hard: 'linear-gradient(170deg, #2B2D31 0%, #131417 42%, #0A0B0D 100%)', hardSh: 'inset 0 1px 0 rgba(255,255,255,.22), 0 10px 18px -10px rgba(23,24,27,.6)', artSh: '0 10px 18px -10px rgba(23,24,27,.6)', track: 'rgba(23,24,27,.16)', red: '#B94237' },
+      dark: { ground: 'repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, rgba(0,0,0,.03) 1px 3px), linear-gradient(112deg, #1C1E21 0%, #2F3236 24%, #41454A 46%, #292C30 66%, #1A1C1F 80%, #2D3034 100%)', ink: '#F2F4F5', sub: '#C6CBD0', font: "Inter, 'Helvetica Neue', sans-serif", on: 'linear-gradient(170deg, #F6F8F8, #BFC5CA)', onInk: '#17181B', navR: '0', glass: 'rgba(255,255,255,.09)', glassSh: 'inset 0 0 0 1px rgba(255,255,255,.13), 0 6px 14px -8px rgba(0,0,0,.6)', hard: 'linear-gradient(170deg, #1D1F22 0%, #0D0E10 42%, #050607 100%)', hardSh: 'inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.16), 0 10px 18px -10px #000', artSh: '0 10px 18px -10px #000', track: 'rgba(255,255,255,.18)', red: '#E8604F' },
+      plum: { ground: '#531A38', ink: '#FFF7F0', font: "Archivo, 'Roboto Condensed', sans-serif", on: 'rgba(255,247,240,.2)', navR: '26px' }
+    }[theme];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const metal = theme === 'silver' || theme === 'dark', home = s.screen === 'home', player = s.screen === 'video' || s.screen === 'song';
+    const video = s.screen === 'video' || (home && s.last === 'video'), song = s.screen === 'song' || (home && s.last === 'song'), clock = s.screen === 'clock';
+    const tune = [['Night Bus Home', 'Paper Lanterns', 232, 'none'], ['Low Tide', 'Harbor Radio', 198, 'hue-rotate(165deg) saturate(.8)'], ['Copper Moon', 'The Late Shift', 254, 'hue-rotate(285deg) saturate(.9)']][s.track];
+    const skip = n => { this.side = n; this.setState(p => ({ track: (p.track + n + 3) % 3, songPos: 0 })); };
+    const dur = video ? 760 : tune[2], key = video ? 'videoPos' : 'songPos', pos = s[key], sec = d.getSeconds(), hr = s.h24 ? d.getHours() : d.getHours() % 12 || 12;
+    const mmss = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+    const go = screen => this.setState(p => ({ screen, last: screen === 'song' || screen === 'video' ? screen : p.last }));
+    const setPos = n => this.setState({ [key]: Math.max(0, Math.min(dur, n)) });
+    const share = player || home ? pos / dur : clock ? (sec + 1) / 60 : 0.34;
+    const span = theme !== 'plum' ? w : video ? w * 0.47 : player || clock ? w - h : w;
+    const order = metal ? ['home', 'clock', s.last, 'activity'] : ['clock', s.last, 'activity'], size = order.length;
+    const step = n => { const i = order.indexOf(s.screen); if (i >= 0) go(order[(i + n + size) % size]); };
+    const tab = (label, id, icon) => { const on = id === 'player' ? player : s.screen === id; return { label, icon, on, bg: on && theme !== 'dark' ? T.on : 'transparent', ink: on ? '#FFFFFF' : '#A9BBEA', iconInk: on && T.onInk ? T.onInk : on && theme === 'green' ? '#123F3B' : T.ink, go: () => go(id === 'player' ? s.last : id) }; };
+    const us = o => d.toLocaleDateString('en-US', o), rot = a => 'rotate(' + a + ' 100 100)';
+    const setVol = e => { const el = e.currentTarget; if (!this.volBox) this.volBox = el.getBoundingClientRect(); const b = this.volBox, f = (b.bottom - e.clientY) / b.height, over = f > 1 ? f - 1 : f < 0 ? f : 0;
+      if (theme === 'dark' && !still) { el.style.transition = 'transform .1s'; el.style.transformOrigin = over < 0 ? '50% 0%' : '50% 100%'; el.style.transform = `scale(${1.04 - Math.min(.05, Math.abs(over) * .08)}, ${1.02 + Math.min(.1, Math.abs(over) * .16)})`; }
+      this.setState({ volOn: true, vol: Math.round(Math.max(0, Math.min(1, (b.bottom - e.clientY) / b.height)) * 100) }); };
+    const count = clock ? 60 : home ? 40 : 54;
+    const bars = Array.from({ length: count }, (_, i) => {
+      const swell = 0.5 + 0.5 * Math.sin(i * 0.33 + (video ? 2 : 0)), grain = Math.abs(Math.sin(i * 12.9 + 4)), at = Math.floor(share * count);
+      const lens = s.drag && theme === 'dark' ? 46 * Math.exp(-Math.pow(i - share * count, 2) / 14) : 0;
+      return { h: clock ? (i % 5 ? '42%' : '100%') : Math.min(130, 14 + 84 * (0.35 + 0.65 * swell) * (0.4 + 0.6 * grain) + lens) + '%', c: i === Math.min(at, count - 1) ? '#E8604F' : i < at ? '#FFFFFF' : '#565A61' };
+    });
+    const history = Array.from({ length: 40 }, (_, i) => ({ h: (s.app ? s.app.pct / 24 : 1) * (i === 39 ? 34 : 24 + 16 * Math.sin(i * 0.4) + 26 * Math.abs(Math.sin(i * 5.3)) * (i > 12 && i < 20 ? 1.6 : 0.5)) + '%', c: i === 39 ? '#E8604F' : '#8C9199' }));
+    const beat = s.beat, loud = 0.55 + 0.45 * Math.abs(Math.sin(beat * 0.21) * Math.sin(beat * 0.077 + 1));
+    const voice = s.screen !== 'voice' ? [] : Array.from({ length: 64 }, (_, i) => {
+      const x = (i - 31.5) / 32, shape = Math.pow(Math.cos(x * Math.PI / 2), 1.3);
+      const n = Math.abs(Math.sin(i * 0.9 + beat * 0.55) * 0.5 + Math.sin(i * 2.3 - beat * 0.8) * 0.35 + Math.sin(i * 0.37 + beat * 0.3) * 0.35);
+      const near = this.vx == null ? 0 : Math.exp(-Math.pow((i / 63 - this.vx) * 9, 2));
+      const v = Math.min(1, shape * loud * (0.25 + n * 1.1) + near * (0.45 + 0.4 * n));
+      return { h: 4 + v * 96 + '%', c: v > 0.62 ? T.red : T.ink };
+    });
+    return {
+      voice, isVoice: s.screen === 'voice', showRail: s.screen !== 'voice', voiceT: still ? 'none' : 'height .12s linear', voiceTime: mmss(beat * 0.11), goHome: () => go('home'),
+      bars, history, isSilver: metal, isHome: home, titleS: video ? '11cqh' : '15.4cqh', titleH: video ? '25px' : '32px',
+      sub: T.sub, glass: T.glass, glassSh: T.glassSh, hard: T.hard, hardSh: T.hardSh, artSh: T.artSh, track: T.track, red: T.red,
+      vol: s.vol, volH: s.vol + '%', volRing: s.volFocus ? '4px solid ' + T.ink : 'none',
+      volIcon: s.vol === 0 ? '#i-mute' : s.vol < 45 ? '#i-low' : '#i-vol', volShow: s.volOn ? 1 : 0,
+      volDown: e => { e.stopPropagation(); this.v = true; this.volBox = null; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} setVol(e); }, volMove: e => { e.stopPropagation(); if (this.v) setVol(e); }, volUp: e => { if (!this.v) return; this.v = false; this.volBox = null; const el = e.currentTarget; if (theme === 'dark' && !still) { el.style.transition = 'transform .55s cubic-bezier(.3,1.9,.5,1)'; el.style.transform = 'none'; } this.setState({ volOn: false }); },
+      volKey: e => this.setState({ vol: Number(e.target.value) }), volFocus: () => this.setState({ volFocus: true }), volBlur: () => this.setState({ volFocus: false }),
+      goClock: e => { this.from = e.currentTarget.getBoundingClientRect(); go('clock'); }, goActivity: e => { this.from = e.currentTarget.getBoundingClientRect(); go('activity'); },
+      setRoot: this.setRoot, setGlow: this.setGlow, setRing: this.setRing, setSheen: this.setSheen, isDark: theme === 'dark',
+      markBg: theme === 'dark' ? T.on : 'transparent', markAt: `translateY(${Math.max(0, this.place(s.screen)) * (h - 124) / 3}px)`, markT: still ? 'none' : 'transform .5s cubic-bezier(.3,1.35,.5,1)',
+      artFilter: tune[3], nowp: tune[0] + ', ' + tune[1],
+      load: (s.shown ?? (s.app ? s.app.pct : 34)) + '%', loadName: s.app ? s.app.name : 'Processor in use',
+      mem: s.mem ? '11.2 GB' : '70%', bat: s.bat ? 'Charging' : '82%', memSm: s.mem ? '20px' : '26px', batSm: s.bat ? '18px' : '26px', memLg: s.mem ? '5.6cqh' : '7.4cqh', batLg: s.bat ? '5cqh' : '7.4cqh',
+      memFlip: () => this.setState(p => ({ mem: !p.mem })), batFlip: () => this.setState(p => ({ bat: !p.bat })), flip24: () => this.setState(p => ({ h24: !p.h24 })),
+      tapWave: e => { if (!metal || !(player || home)) return; const b = e.currentTarget.getBoundingClientRect(); setPos((e.clientX - b.left) / b.width * dur); },
+      guard: e => { if (this.slid) { e.stopPropagation(); e.preventDefault(); this.slid = false; } },
+      w, h, ground: T.ground, ink: T.ink, font: T.font, navR: T.navR,
+      isGreen: theme === 'green', isBlue: theme === 'blue', isPlum: theme === 'plum',
+      fillW: share * span + 'px', pctW: (s.screen === 'activity' ? 70 : share * 100) + '%', ringDash: share * 276.46 + ' 300',
+      fillT: s.drag || still || (clock && sec === 0) ? 'none' : 'width 1s linear',
+      tabs: [...(metal ? [tab('Home', 'home', '#i-home')] : []), tab('Clock', 'clock', '#i-clock'), tab('Player', 'player', '#i-note'), tab('Activity', 'activity', '#i-pulse')],
+      isClock: clock, isPlayer: player, isSong: song, isVideo: video, isActivity: s.screen === 'activity',
+      date: us({ weekday: 'long', month: 'long', day: 'numeric' }), weekday: us({ weekday: 'long' }), monthday: us({ month: 'long', day: 'numeric' }),
+      time: hr + ':' + String(d.getMinutes()).padStart(2, '0'), hh: hr, mm: String(d.getMinutes()).padStart(2, '0'), ampm: s.h24 ? '' : d.getHours() < 12 ? 'AM' : 'PM',
+      hourRot: rot((hr % 12) * 30 + d.getMinutes() / 2), minRot: rot(d.getMinutes() * 6), secRot: rot(sec * 6),
+      title: video ? 'How a mechanical watch keeps time' : tune[0], by: video ? 'Slow Workshop' : tune[1],
+      titleG: video ? '9.8cqh' : '14cqh', titleB: video ? '12cqh' : '18cqh', titleP: video ? '12cqh' : '15.5cqh', timeG: hr < 10 ? '49cqh' : '37cqh', timeB: hr < 10 ? '76cqh' : '68cqh',
+      dragging: s.drag, resting: !s.drag, now: mmss(pos), total: mmss(dur), dur, pos,
+      songWt: song ? 700 : 500, vidWt: video ? 700 : 500, songLn: song ? 'underline' : 'none', vidLn: video ? 'underline' : 'none',
+      playLabel: s.playing ? 'Pause' : 'Play', playIcon: s.playing ? '#i-pause' : '#i-play',
+      backLabel: video ? 'Back 10 seconds' : 'Previous song', backIcon: video ? '#i-b10' : '#i-prev', fwdLabel: video ? 'Forward 10 seconds' : 'Next song', fwdIcon: video ? '#i-f10' : '#i-next',
+      toggle: () => this.setState(p => ({ playing: !p.playing })),
+      back: () => video ? setPos(pos - 10) : pos > 3 ? setPos(0) : skip(-1), fwd: () => video ? setPos(pos + 10) : skip(1),
+      seek: e => setPos(Number(e.target.value)), focus: () => this.setState({ focus: true }), blur: () => this.setState({ focus: false }),
+      ring: s.focus ? '4px solid ' + T.ink : 'none',
+      goPlayer: () => go(s.last), goSong: () => go('song'), goVideo: () => go('video'),
+      down: e => {
+        this.p = { x: e.clientX, y: e.clientY, pos, axis: null, art: song && metal ? e.target.closest('[data-art]') : null, music: player || (home && !!e.target.closest('section')) }; this.slid = false;
+        if (s.screen === 'voice') this.vx = this.root ? this.spot(e).x / w : null;
+        if (!this.fx()) return;
+        this.touch(e, true); this.press(e);
+        if (e.target.closest('nav') && s.screen === 'home' && e.target.closest('[aria-label=Home]')) this.hold = setTimeout(() => { this.slid = true; this.release(); go('voice'); }, 550);
+      },
+      move: e => {
+        const p = this.p; if (!p) return;
+        const dx = e.clientX - p.x, dy = e.clientY - p.y, fx = this.fx();
+        if (fx) this.touch(e, false);
+        if (s.screen === 'voice') { if (this.root) this.vx = this.spot(e).x / w; return; }
+        if (!p.axis && Math.hypot(dx, dy) > 10) {
+          p.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; this.slid = true; this.release();
+          if (p.axis === 'x' && p.music && !p.art) this.setState({ drag: true });
+        }
+        if (p.axis === 'x' && p.art) { if (fx) { p.art.style.transition = 'none'; p.art.style.transform = `translateX(${dx * .7}px) rotate(${dx * .03}deg)`; } }
+        else if (p.axis === 'x' && p.music) setPos(p.pos + dx / span * dur);
+        if (p.axis === 'y' && fx) { const m = this.root.querySelector('main'); m.style.transition = 'none'; m.style.transform = `translateY(${dy * .45}px) scale(${1 - Math.min(.06, Math.abs(dy) / 2600)})`; m.style.opacity = 1 - Math.min(.45, Math.abs(dy) / 420); }
+      },
+      up: e => {
+        const p = this.p; this.p = null; this.vx = null; this.release(); setTimeout(() => { this.slid = false; }, 60); if (this.glow) this.glow.style.opacity = 0; if (!p) return;
+        const dx = e.clientX - p.x, dy = e.clientY - p.y, home2 = el => { if (el && el.style.transform) { el.style.transition = 'transform .5s cubic-bezier(.3,1.6,.5,1), opacity .3s'; el.style.transform = 'none'; el.style.opacity = 1; } };
+        if (p.axis === 'x') { this.setState({ drag: false }); if (p.art) { home2(p.art); if (Math.abs(dx) > 60) skip(dx < 0 ? 1 : -1); } }
+        if (p.axis === 'y') { home2(this.root && this.root.querySelector('main')); if (Math.abs(dy) > 50) { this.dir = dy < 0 ? 1 : -1; step(this.dir); } }
+      },
+      apps: [['Google Chrome', 16], ['Xcode', 7], ['WindowServer', 5], ['Spotify', 2], ['Python', 1]].map(([name, pct]) => ({ name, pct, w: pct / 16 * 100 + '%', on: s.app?.name === name, op: s.app && s.app.name !== name ? 0.45 : 1, pick: () => this.setState(p => ({ app: p.app?.name === name ? null : { name, pct } })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
